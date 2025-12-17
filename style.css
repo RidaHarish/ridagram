@@ -1,0 +1,397 @@
+/* GLOBAL */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* CONTAINER */
+.container {
+  max-width: 470px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* TOP BAR */
+.top-bar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: #000;
+  border-bottom: 1px solid #262626;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 500;
+  font-family: 'Billabong', 'Instagram Sans', 'Segoe UI', sans-serif;
+  display: inline-block;
+  background: linear-gradient(
+    45deg,
+    #feda75,
+    #fa7e1e,
+    #d62976,
+    #962fbf,
+    #4f5bd5
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.icons span {
+  font-size: 22px;
+  margin-left: 16px;
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.icons span:hover {
+  transform: scale(1.2);
+  opacity: 0.8;
+}
+
+.icons span:active {
+  transform: scale(0.9);
+}
+
+/* PROFILE */
+.profile {
+  background: #1e1e1e;
+  padding: 24px;
+  border-radius: 12px;
+  margin-top: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: slideDown 0.8s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.profile-pic {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #000;
+}
+
+.username {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.bio {
+  font-size: 14px;
+  color: #a8a8a8;
+}
+
+.links a {
+  color: #1da1f2;
+  text-decoration: none;
+  margin: 0 8px;
+  font-weight: bold;
+}
+
+/* POSTS */
+.posts {
+  margin-top: 20px;
+}
+
+.post {
+  background: #121212;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 18px;
+  border: 1px solid #262626;
+  opacity: 0;
+  animation: slideUp 0.6s ease forwards;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.post:nth-child(1) { animation-delay: 0.1s; }
+.post:nth-child(2) { animation-delay: 0.2s; }
+.post:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.post:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.7),
+    0 0 0 1px #262626;
+}
+
+.post:active {
+  transform: scale(0.98);
+}
+
+.stories {
+  display: flex;
+  gap: 18px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.story-img {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Icons should not be cropped like faces */
+.icon-img {
+  object-fit: contain;
+  padding: 8px;
+}
+
+.icon-img {
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+}
+
+.story-item {
+  text-align: center;
+  font-size: 12px;
+  color: #ccc;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.story-item:hover {
+  transform: translateY(-4px);
+}
+
+.story-item span {
+  margin-top: 6px;
+  display: block;
+}
+
+.story-ring {
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(
+    45deg,
+    #feda75,
+    #fa7e1e,
+    #d62976,
+    #962fbf,
+    #4f5bd5
+  );
+  transition: transform 0.25s ease;
+}
+
+.story-ring img {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+
+.story-item:hover .story-ring {
+  transform: scale(1.05);
+}
+
+.profile-header {
+  display: flex;
+  gap: 20px;
+  padding: 16px;
+  align-items: center;
+}
+
+.profile-info h2 {
+  margin: 0;
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.stats div {
+  text-align: center;
+  font-size: 14px;
+}
+
+.profile-bio {
+  padding: 0 16px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.profile-buttons {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+.profile-buttons button {
+  flex: 1;
+  background: #262626;
+  border: none;
+  color: white;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.panel-content {
+  background: #121212;
+  width: 90%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 16px;
+  animation: slideUpPanel 0.35s ease;
+  position: relative;
+}
+
+@keyframes slideUpPanel {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+}
+
+.panel-images {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.panel-images img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.grid-post img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.profile-links {
+  margin-top: 12px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.profile-links a {
+  text-decoration: none;
+  color: #1da1f2;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.profile-links a:hover {
+  text-decoration: underline;
+}
+
+.feed {
+  margin-top: 20px;
+}
+
+.feed-post {
+  border-bottom: 1px solid #262626;
+  margin-bottom: 24px;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+}
+
+.mini-pic {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.username {
+  font-weight: 600;
+}
+
+.post-img {
+  width: 100%;
+  max-height: 500px;
+  object-fit: cover;
+}
+
+.post-caption {
+  padding: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}

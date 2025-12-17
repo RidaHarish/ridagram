@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ridagram</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Top Bar -->
+<div class="top-bar">
+  <span class="logo">Ridagram</span>
+  <div class="icons">
+    <span>❤️</span>
+    <span>💬</span>
+  </div>
+</div>
+
+<div class="container">
+
+
+<div class="profile-header">
+  <div class="story-ring">
+    <img src="profile.jpg" class="profile-pic">
+  </div>
+
+  <div class="profile-info">
+    <h2>Rida Harish</h2>
+    <div class="stats">
+      <div><strong>3</strong><span>Posts</span></div>
+      <div><strong>5M</strong><span>Followers</span></div>
+      <div><strong>1</strong><span>Following</span></div>
+    </div>
+  </div>
+</div>
+
+<p class="bio profile-bio">
+  Owner of "RidaGram"😉<br>
+  "Hello World"<br>
+  Front End Development 󠁯•󠁏󠁏 Editorial 󠁯•󠁏󠁏 Videography <br>
+</p>
+<div class="profile-links">
+  <a href="https://github.com/RidaHarish" target="_blank">
+    🔗 GitHub
+  </a>
+  <a href="https://www.linkedin.com/in/rida-harish-070820397/" target="_blank">
+    🔗 LinkedIn
+  </a>
+</div>
+
+<!-- STORIES GO HERE -->
+
+<div class="stories profile-highlights">
+
+  <div class="story-item" onclick="openPanel('story')">
+    <div class="story-ring">
+      <img src="profile.jpg" class="story-img">
+    </div>
+    <span>Your story</span>
+  </div>
+
+  <div class="story-item" onclick="openPanel('journey')">
+    <div class="story-ring">
+      <img src="icons/journey.jpg" class="story-img icon-img">
+    </div>
+    <span>Journey</span>
+  </div>
+
+  <div class="story-item" onclick="openPanel('learning')">
+    <div class="story-ring">
+      <img src="icons/learning.jpg" class="story-img icon-img">
+    </div>
+    <span>Learning</span>
+  </div>
+
+</div>
+
+<div class="panel-overlay" id="panel">
+  <div class="panel-content">
+    <button class="close-btn" onclick="closePanel()">×</button>
+
+    <h2 id="panel-title"></h2>
+
+    <div class="panel-images" id="panel-images"></div>
+
+    <p id="panel-text"></p>
+  </div>
+</div>
+<div class="feed">
+
+  <!-- POST 1 -->
+  <div class="feed-post">
+    <div class="post-header">
+      <img src="profile.jpg" class="mini-pic">
+      <span class="username">rida.harish</span>
+    </div>
+
+    <img src="posts/post1.jpg" class="post-img">
+
+    <div class="post-caption">
+      <p>
+        <strong>rida.harish</strong><br>
+        Second semester officially starts today 🎉<br>
+        Submitted my CodeChef task — nervous but excited 💻✨
+      </p>
+    </div>
+  </div>
+
+  <!-- POST 2 -->
+  <div class="feed-post">
+    <div class="post-header">
+      <img src="profile.jpg" class="mini-pic">
+      <span class="username">rida.harish</span>
+    </div>
+
+    <img src="posts/post2.jpg" class="post-img">
+
+    <div class="post-caption">
+      <p>
+        <strong>rida.harish</strong><br>
+        Learning HTML & CSS step by step.<br>
+        Today’s focus: layouts, alignment & patience 🧠✨
+      </p>
+    </div>
+  </div>
+
+  <!-- POST 3 -->
+  <div class="feed-post">
+    <div class="post-header">
+      <img src="profile.jpg" class="mini-pic">
+      <span class="username">rida.harish</span>
+    </div>
+
+    <img src="posts/post3.jpg" class="post-img">
+
+    <div class="post-caption">
+      <p>
+        <strong>rida.harish</strong><br>
+        Front-end development isn’t easy, but it’s fun.<br>
+        Small progress every day 🌱
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function openPanel(type) {
+  const panel = document.getElementById('panel');
+  const title = document.getElementById('panel-title');
+  const text = document.getElementById('panel-text');
+  const images = document.getElementById('panel-images');
+
+  images.innerHTML = ''; // clear previous images
+
+  if (type === 'story') {
+    title.innerText = 'Your Story';
+    text.innerHTML = `
+       <p>I'm in my second semester officially!!! 🎉</p>
+       <p>Today is my CodeChef task submission — wish me luck 💻✨</p>
+`;
+    images.innerHTML = `
+      <img src="profile.jpg">
+    `;
+  }
+
+  if (type === 'journey') {
+    title.innerText = 'My Journey';
+    text.innerText =
+      "I started learning web development recently. I am focusing on building layouts, understanding CSS, and improving step by step.";
+
+    images.innerHTML = `
+      <img src="journey/step1.jpg">
+      <img src="journey/step2.jpg">
+    `;
+  }
+
+  if (type === 'learning') {
+    title.innerText = 'What I’m Learning';
+    text.innerText =
+      "Currently learning HTML, CSS basics, layouts, animations, and starting JavaScript.";
+
+    images.innerHTML = `
+      <img src="learning/html.png">
+      <img src="learning/css.png">
+    `;
+  }
+
+  panel.style.display = 'flex';
+}
+
+function closePanel() {
+  document.getElementById('panel').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
